@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel de Lojas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<style>
+body{
+  font-family:Arial;
+  background:#f5f5f5;
+  padding:15px;
+}
+
+.topo{
+  margin-bottom:15px;
+}
+
+select{
+  padding:8px;
+}
+
+.loja{
+  background:#fff;
+  padding:10px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+
+h3{
+  margin:5px 0;
+}
+
+table{
+  width:100%;
+  border-collapse: collapse;
+  margin-top:10px;
+}
+
+th, td{
+  border:1px solid #ccc;
+  padding:6px;
+}
+
+th{
+  background:#eee;
+}
+
+.resumo{
+  margin-top:10px;
+  background:#fafafa;
+  padding:8px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topo">
+  <label>Filtrar loja:</label>
+  <select onchange="filtrarLojas(this.value)">      
+    <option value="todas">Todas</option>
+    <option value="loja1">Agulhas</option>
+    <option value="loja2">Pedra</option>
+    <option value="loja3">Vargem</option>
+  </select>
+</div>
+<div class="loja" id="loja1">
+  <h3>🏪 Agulhas</h3>
+<label>Produtos A.B.C:</label>
+<br>
+<br>
+<input type="file" onchange="carregarVendas(event)">
+<br>
+<br>
+<label>Posição do Estoque:</label>
+<br>
+<input type="file" onchange="carregarEstoque(event)">
+
+<select id="filtroGrupoVendas" onchange="filtrarVendas()"></select>
+
+<select id="filtroGrupoEstoque" onchange="filtrarEstoque()"></select>
+
+<br><br>
+
+<div id="tabela"></div>
+
+  <div class="resumo">
+    Soma: <span id="soma_loja1">0</span> |
+    Média: <span id="media_loja1">0</span>
+  </div>
+
+  <div id="tabela_loja1"></div>
+</div>
+
+<!-- LOJA 2 -->
+<div class="loja" id="loja2">
+  <h3>🏪 Loja 2</h3>
+  <input type="file" onchange="carregarArquivo(event,'loja2')">
+  <div class="resumo">
+    Soma: <span id="soma_loja2">0</span> |
+    Média: <span id="media_loja2">0</span>
+  </div>
+  <div id="tabela_loja2"></div>
+</div>
+
+<!-- LOJA 3 -->
+<div class="loja" id="loja3">
+  <h3>🏪 Loja 3</h3>
+  <input type="file" onchange="carregarArquivo(event,'loja3')">
+  <div class="resumo">
+    Soma: <span id="soma_loja3">0</span> |
+    Média: <span id="media_loja3">0</span>
+  </div>
+  <div id="tabela_loja3"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
